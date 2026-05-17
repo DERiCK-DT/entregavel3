@@ -208,8 +208,25 @@ const eliteFolha = personagensNaruto
 console.log(eliteFolha);
 
 // 6. Nome do personagem com a maior e com a menor razão chakra-idade.
+const maiorRazao = personagensNaruto.reduce((melhor, p) => {
+  const razaoAtual = p.chakra / p.idade;
+  const razaoMelhor = melhor.chakra / melhor.idade;
 
-console.log("Não fiz essa ainda: 6");
+  return razaoAtual > razaoMelhor ? p : melhor;
+}).nome;
+
+const menorRazao = personagensNaruto.reduce((menor, p) => {
+  const razaoAtual = p.chakra / p.idade;
+  const razaoMenor = menor.chakra / menor.idade;
+
+  return razaoAtual < razaoMenor ? p : menor;
+}).nome;
+
+console.log(
+  maiorRazao,
+  menorRazao,
+  "mds eu NÃO FAÇO IDEIA DO QUE SIGNIFICA ESSAS COISASSSSS",
+);
 
 // 7. Crie um vetor com os personagens que possuem nível "Sannin".
 const listaSannin = personagensNaruto.filter((p) => p.nivel === "Sannin");
@@ -232,8 +249,8 @@ const idadeGeral = personagensNaruto.map((p) => p.idade);
 console.log(idadeGeral, "serasi é isso?");
 
 // 12. Gere um vetor de strings no formato: "Nome - Nível".
-const nomeNivel = personagensNaruto.map;
-console.log("não fiz essa ainda: 12");
+const nomeNivel = personagensNaruto.map((p) => `${p.nome} - ${p.nivel}`);
+console.log(nomeNivel);
 
 // 13. Crie um vetor de objetos contendo apenas nome e chakra de cada ninja.
 const nomeChakra = personagensNaruto.map((p) => ({
@@ -247,10 +264,11 @@ const poderTotal = personagensNaruto.map((p) => p.chakra * p.idade);
 console.log(poderTotal, "acho que agora foi");
 
 // 15. Crie um vetor de nomes de personagens (cuidado com os sem sobrenome).
-const nomeCompleto = personagensNaruto
-  .filter((n) => n.sobrenome !== null)
-  .map((n) => n.nome);
-console.log(nomeCompleto, "não deu certo ainda familia, calma lá");
+const nomeCompleto = personagensNaruto.map((n) =>
+  n.sobrenome !== null ? n.nome + " " + n.sobrenome : n.nome,
+);
+
+console.log(nomeCompleto, "deu certo, mas não foi facil e não ta tao claro");
 
 // 16. Crie um vetor somente com os personagens da Folha que são menores de idade ( < 18).
 const folhinha = personagensNaruto.filter(
@@ -271,6 +289,20 @@ console.log(
   "sei lá pq o prettier não deixou ser oneliner nao sei oq fazer",
 );
 // 19. Chakra total, média, menor e maior chakra.
-console.log("não fiz ainda: 19");
+const total = personagensNaruto.reduce((acc, p) => acc + p.chakra, 0);
+const media = total / personagensNaruto.length;
+const menor = personagensNaruto.reduce((menor, p) => {
+  return p.chakra < menor ? p.chakra : menor;
+}, personagensNaruto[0].chakra);
+const maior = personagensNaruto.reduce((maior, p) => {
+  return p.chakra > maior ? p.chakra : maior;
+}, personagensNaruto[0].chakra);
+
+console.log(total, media, menor, maior);
+// MEU DEUS NÃO ENTENDI NADAAAAAAA DE MENOR E MAIOR PQP
+
 // 20. Razão chakra-idade média dos Chunin.
-console.log("não fiz ainda: 20");
+const chunins = personagensNaruto.filter((p) => p.nivel === "Chunin");
+const mediaRazao =
+  chunins.reduce((acc, p) => acc + p.chakra / p.idade, 0) / chunins.length;
+console.log(mediaRazao, "SEI LÁ ESSES REDUCE ME DESMIOLOU");
