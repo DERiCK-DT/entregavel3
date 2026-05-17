@@ -208,6 +208,7 @@ const eliteFolha = personagensNaruto
 console.log(eliteFolha);
 
 // 6. Nome do personagem com a maior e com a menor razão chakra-idade.
+
 console.log("Não fiz essa ainda: 6");
 
 // 7. Crie um vetor com os personagens que possuem nível "Sannin".
@@ -231,15 +232,19 @@ const idadeGeral = personagensNaruto.map((p) => p.idade);
 console.log(idadeGeral, "serasi é isso?");
 
 // 12. Gere um vetor de strings no formato: "Nome - Nível".
+const nomeNivel = personagensNaruto.map;
 console.log("não fiz essa ainda: 12");
 
 // 13. Crie um vetor de objetos contendo apenas nome e chakra de cada ninja.
-const nomeChakra = personagensNaruto.map((p) => p.nome + p.chakra);
-console.log(nomeChakra, "não deu ainda essa: 13");
+const nomeChakra = personagensNaruto.map((p) => ({
+  nome: p.nome,
+  chakra: p.chakra,
+}));
+console.log(nomeChakra, "agora foiii: 13");
 
 // 14. Gere um vetor com o "poder total" (chakra multiplicado pela idade) de cada personagem.
-const poderTotal = personagensNaruto.map((c, i) => c.chakra * i.idade);
-console.log(poderTotal, "não deu ainda essa: 14");
+const poderTotal = personagensNaruto.map((p) => p.chakra * p.idade);
+console.log(poderTotal, "acho que agora foi");
 
 // 15. Crie um vetor de nomes de personagens (cuidado com os sem sobrenome).
 const nomeCompleto = personagensNaruto
@@ -249,18 +254,18 @@ console.log(nomeCompleto, "não deu certo ainda familia, calma lá");
 
 // 16. Crie um vetor somente com os personagens da Folha que são menores de idade ( < 18).
 const folhinha = personagensNaruto.filter(
-  (p, f) => p.idade < 18 && p.ehDaFolha === true,
+  (p) => p.idade < 18 && p.ehDaFolha === true,
 );
 console.log(folhinha);
 
 // 17. Quantos personagens possuem kekkei-genkai?
-const qtsKekkei = personagensNaruto;
-console.log(qtsKekkei, "não fiz ainda: 17");
+const qtsKekkei = personagensNaruto.filter((p) => p.possuiKekkeiGenkai).length;
+console.log(qtsKekkei, "possuem kekkei  ");
 
 // 18. One-liner: selecionar os chakras dos personagens que são Jonin.
-const joninChakra = personagensNaruto.filter(
-  (c, j) => j.nivel === "Jonin" && c.chakra,
-);
+const joninChakra = personagensNaruto
+  .filter((c) => c.nivel === "Jonin")
+  .map((p) => p.chakra);
 console.log(
   joninChakra,
   "sei lá pq o prettier não deixou ser oneliner nao sei oq fazer",
